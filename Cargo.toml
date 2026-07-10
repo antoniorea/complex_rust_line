@@ -5,3 +5,15 @@ edition = "2024"
 
 [dependencies]
 num-complex = "0.4"
+
+
+[profile.release]
+panic = "abort"     # Elimina el código de limpieza de la pila
+opt-level = "z"     # Optimiza estrictamente para reducir el tamaño del binario
+lto = true          # Habilita la optimización en tiempo de enlace (Link-Time Optimization)
+codegen-units = 1   # Reduce las unidades de compilación a 1 para maximizar la optimización
+strip = true        # Elimina automáticamente todos los símbolos y datos de depuración
+
+
+# upx --best --lzma target/release/tu_programa
+
